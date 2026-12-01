@@ -488,6 +488,9 @@ body.hide-bases-header .mod-root .markdown-preview-view {
 // The inner box has a fixed height set by JS; flex keeps ::after at its end.
 .bases-kanban-column-content {
 	container-type: scroll-state;
+	// Core fades the last 8px of the scroll area, right where the bottom
+	// line sits; without the mask both edges look the same.
+	mask-image: none;
 }
 
 .bases-kanban-column-inner {
@@ -507,14 +510,27 @@ body.hide-bases-header .mod-root .markdown-preview-view {
 		transition: opacity var(--anim-duration-fast) ease-out;
 		pointer-events: none;
 	}
+	// The lines must take no height: the kanban JS measures the column chrome
+	// on a hidden tester column as column height minus inner height. The inner
+	// box has an 8px gap (read by the JS as the card gap), which flex puts
+	// between the two lines; ::before's negative margin offsets both lines
+	// and the gap.
 	&::before {
 		top: -2px; // 2px block-start padding on the scroll area
-		margin-block-end: -1px;
+		margin-block-end: calc(-2px - var(--size-4-2));
 	}
 	&::after {
 		bottom: -8px; // 8px block-end padding
 		margin-block-start: auto;
 	}
+}
+
+// The tester column is 100px tall (inline style), but Velocity's header,
+// footer and padding add up to ~105px, so the measured chrome came out ~3px
+// short and an embedded kanban scrolled by 3px. min-height wins over height
+// and lets the tester grow to fit; real columns are always taller.
+.bases-kanban-column {
+	min-height: min-content;
 }
 
 @container scroll-state(scrollable: top) {
