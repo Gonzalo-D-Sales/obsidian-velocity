@@ -460,24 +460,13 @@ body.hide-bases-header .mod-root .markdown-preview-view {
 	padding: 6px 6px 10px 6px;
 }
 
-// Title: regular weight, wraps to two lines. Kanban positions each property
-// absolutely and gives every card the height of a hidden sample card, so
-// margins are ignored and the title has to reserve two lines on every card.
-// The line's block padding moves to the title block so the bottom padding
-// never shows a slice of a third line.
+// Title: regular weight, a little space before the properties. Kanban
+// positions each property absolutely, so margins are ignored; the space is
+// padding on the title block.
 .bases-kanban-card-property.mod-title {
-	padding-block: 6px 10px;
+	padding-block-end: 4px;
 
 	.bases-kanban-card-line {
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-		white-space: normal;
-		overflow: hidden;
-		box-sizing: content-box;
-		padding-block: 0;
-		line-height: 1.3;
-		height: 2lh;
 		font-weight: 400;
 	}
 }
