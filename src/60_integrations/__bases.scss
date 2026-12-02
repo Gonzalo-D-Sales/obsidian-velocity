@@ -449,3 +449,110 @@ body.hide-bases-header .mod-root .markdown-preview-view {
 .formula-editor .cm-placeholder {
 	padding-inline-start: 2px;
 }
+
+// Kanban view
+
+// Even padding: the card has 8px block / 0 inline and each line adds the
+// metadata input padding, so text sat ~12px from top and bottom but 8px from
+// the sides. The extra 4px at the bottom compensates for the smaller last
+// line, whose baseline is what the eye measures from.
+.bases-kanban-card {
+	padding: 6px 6px 10px 6px;
+}
+
+// Title: regular weight, a little space before the properties. Kanban
+// positions each property absolutely, so margins are ignored; the space is
+// padding on the title block.
+.bases-kanban-card-property.mod-title {
+	padding-block-end: 4px;
+
+	.bases-kanban-card-line {
+		font-weight: 400;
+	}
+}
+
+// Edge-to-edge line where cards are cut off while scrolling a column: under
+// the header once scrolled, above "New" while there's more below. Only shown
+// when there's content hidden on that side (scroll-state container query).
+// The inner box has a fixed height set by JS; flex keeps ::after at its end.
+.bases-kanban-column-content {
+	container-type: scroll-state;
+	// Core fades the last 8px of the scroll area, right where the bottom
+	// line sits; without the mask both edges look the same.
+	mask-image: none;
+}
+
+.bases-kanban-column-inner {
+	display: flex;
+	flex-direction: column;
+
+	&::before,
+	&::after {
+		content: "";
+		position: sticky;
+		z-index: 2;
+		flex: none;
+		height: 1px;
+		margin-inline: -8px; // the scroll area has 8px inline padding
+		background-color: var(--background-modifier-border);
+		opacity: 0;
+		transition: opacity var(--anim-duration-fast) ease-out;
+		pointer-events: none;
+	}
+	// The lines must take no height: the kanban JS measures the column chrome
+	// on a hidden tester column as column height minus inner height. The inner
+	// box has an 8px gap (read by the JS as the card gap), which flex puts
+	// between the two lines; ::before's negative margin offsets both lines
+	// and the gap.
+	&::before {
+		top: -2px; // 2px block-start padding on the scroll area
+		margin-block-end: calc(-2px - var(--size-4-2));
+	}
+	&::after {
+		bottom: -8px; // 8px block-end padding
+		margin-block-start: auto;
+	}
+}
+
+// The tester column is 100px tall (inline style), but Velocity's header,
+// footer and padding add up to ~105px, so the measured chrome came out ~3px
+// short and an embedded kanban scrolled by 3px. min-height wins over height
+// and lets the tester grow to fit; real columns are always taller.
+.bases-kanban-column {
+	min-height: min-content;
+}
+
+@container scroll-state(scrollable: top) {
+	.bases-kanban-column-inner::before {
+		opacity: 1;
+	}
+}
+
+@container scroll-state(scrollable: bottom) {
+	.bases-kanban-column-inner::after {
+		opacity: 1;
+	}
+}
+
+// Dragging: the card under the pointer lifts; the one left in the column
+// (already at 50% opacity) keeps only its outline.
+@keyframes vl-kanban-lift {
+	from {
+		transform: scale(1);
+	}
+	to {
+		transform: scale(1.08);
+	}
+}
+
+.drag-reorder-ghost > .bases-kanban-card.mod-dragged-item {
+	transform: scale(1.08);
+	animation: vl-kanban-lift var(--anim-duration-fast) var(--vl-ease-out);
+	box-shadow:
+		0 0 0 1px var(--background-modifier-border),
+		var(--shadow-l);
+}
+
+.bases-kanban-card.is-being-dragged {
+	box-shadow: 0 0 0 1px var(--background-modifier-border);
+}
