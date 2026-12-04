@@ -132,6 +132,11 @@ settings:
 		label: Loose
 		value: '1.7'
 -
+	id: enable-reading-spacing
+	title: Reading view spacing in Live Preview
+	description: Spaces headings, blank lines and lists in Live Preview the same way as in Reading view.
+	type: class-toggle
+-
 	id: vl-layout-padding
 	title: Select interface item spacing
 	type: variable-select
