@@ -17,6 +17,32 @@
 	margin-block: var(--hr-spacing);
 }
 
+// Live Preview spacing matched to Reading view (Style Settings).
+// Reading view separates blocks with margins; in the editor every line is a box,
+// so a blank line takes a full line, headings only get --p-spacing above, and a
+// heading or list placed right against text gets nothing. With the setting on,
+// the spacing variables of each line height also apply to Live Preview.
+
+// Blank line as tall as the gap between blocks
+.enable-reading-spacing .markdown-source-view.is-live-preview .cm-line:not([class*="HyperMD-"]):has(> br:only-child) {
+	line-height: var(--p-spacing);
+}
+// Full heading spacing when right against text; minus the blank line otherwise
+.enable-reading-spacing .markdown-source-view.is-live-preview .cm-line + .cm-line.HyperMD-header {
+	padding-block-start: var(--heading-spacing);
+}
+.enable-reading-spacing .markdown-source-view.is-live-preview .cm-line:has(> br:only-child) + .cm-line.HyperMD-header {
+	padding-block-start: calc(var(--heading-spacing) - var(--p-spacing));
+}
+// Heading followed directly by text or a list
+.enable-reading-spacing .markdown-source-view.is-live-preview .cm-line.HyperMD-header:not(:has(+ .cm-line > br:only-child)) {
+	padding-block-end: var(--p-spacing);
+}
+// List right after a paragraph
+.enable-reading-spacing .markdown-source-view.is-live-preview .cm-line:not([class*="HyperMD-"]):not(:has(> br:only-child)) + .cm-line.HyperMD-list-line {
+	padding-block-start: calc(var(--p-spacing) + var(--list-spacing));
+}
+
 // Headings
 
 .cm-s-obsidian .cm-line.HyperMD-header,
