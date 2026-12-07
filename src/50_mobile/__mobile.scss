@@ -318,7 +318,7 @@ body.is-tablet {
 	font-size: 20px;
 }
 .is-phone .modal.mod-settings.mod-sidebar-layout {
-	--modal-header-height: calc(var(--safe-area-inset-top) + 52px);
+	--modal-header-height: calc(var(--modal-header-inset-top, var(--safe-area-inset-top)) + 52px);
 }
 
 .is-phone .modal .modal-setting-back-button {
@@ -378,12 +378,6 @@ body.is-phone .mobile-navbar-action {
   background: var(--settings-background);
 }
 
-.is-mobile .mod-settings .setting-group > .setting-items .setting-item {
-	padding-inline: 0;
-}
-.is-tablet .mod-settings .setting-group > .setting-items .setting-item {
-	padding-inline: 5px 0;
-}
 .is-tablet .horizontal-tab-nav-item,
 .is-tablet .vertical-tab-nav-item {
 	border-radius: var(--nav-item-radius);
@@ -397,9 +391,6 @@ body.is-phone .mobile-navbar-action {
 }
 .is-phone .style-settings-heading[data-id*="obsidian-velocity"] {
 	border-radius: var(--touch-radius-xxs);
-}
-.is-phone .setting-items .setting-item > .setting-item-info {
-	padding-inline-start: 4px;
 }
 
 
