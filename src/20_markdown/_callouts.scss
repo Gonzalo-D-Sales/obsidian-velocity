@@ -17,6 +17,7 @@ body:not(.disable-callout-styling) {
 	.markdown-source-view .cm-content > .cm-callout[contenteditable=false] {
 		border-radius: var(--callout-radius);
 		contain: none !important;
+		display: flow-root;
 		overflow: visible;
 		transition: box-shadow var(--anim-fast-swing);
 	}
