@@ -470,7 +470,11 @@ body:not(.is-mobile) .workspace-leaf-content .pomodoro-tasks-header .pomodoro-ta
 	border-radius: var(--radius-xl);
 	padding: 0.125rem 0.125rem 0.15625rem 0.125rem;
 }
-.cm-embed-block.markdown-rendered.cm-lang-todoist,
+// Keep Live Preview spacing inside the height measured by CodeMirror.
+.cm-embed-block.markdown-rendered.cm-lang-todoist {
+	margin-block: 0 !important;
+	padding-block: var(--p-spacing);
+}
 .el-pre > .block-language-todoist {
 	margin-block: var(--p-spacing) !important;
 }
