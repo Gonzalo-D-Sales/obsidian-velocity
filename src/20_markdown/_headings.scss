@@ -4,6 +4,16 @@
 :not(.show-properties) div[contenteditable="false"]:first-child + .cm-line.HyperMD-header {
     padding-block-start: unset;
 }
+// Live Preview: a heading followed directly by text, a list, a quote or a
+// block has no space below it (Reading view has --p-spacing). Half of it
+// keeps the heading closer to its own text than to the block above.
+// Skipped when a blank line or another heading comes next.
+.markdown-source-view.is-live-preview .cm-line.HyperMD-header:not(
+	:has(+ .cm-line > br:only-child),
+	:has(+ .cm-line.HyperMD-header)
+) {
+	padding-block-end: calc(var(--p-spacing) / 2);
+}
 .markdown-rendered :is(.el-div, .el-blockquote) + div[class*="el-h"] > * {
   	margin-block-start: calc(var(--heading-spacing) - var(--p-spacing));
 }
